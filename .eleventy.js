@@ -4,6 +4,13 @@ module.exports = config => {
     "static/responses": "responses",
     "static/images": "images",
     "src/js": "js",
+    "content/images/dimensions-discover.png": "images/dimensions-discover.png",
+    "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2":
+      "fonts/newsreader-latin-wght-normal.woff2",
+    "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2":
+      "fonts/ibm-plex-mono-latin-400-normal.woff2",
+    "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2":
+      "fonts/ibm-plex-mono-latin-500-normal.woff2",
   });
 
   // robots.txt is a template that gets rendered

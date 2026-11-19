@@ -1,5 +1,119 @@
-/* src/assets/css/tailwind.css*/
 @import "tailwindcss";
+
+/* nightdrops design system — Day theme (default) */
+@theme {
+  --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f8fafb;
+  --color-surface-sunken: #f1f4f6;
+  --color-line: #808b94;
+  --color-ink: #13212b;
+  --color-ink-muted: #55626b;
+  --color-avio: #2f5a8a;
+  --color-avio-soft: #dbe5f0;
+  --color-on-avio: #ffffff;
+  --color-lamp: #8a5004;
+  --color-lamp-soft: #f5e5c6;
+  --color-abyss: #163d5a;
+  --color-signal: #b42a1f;
+}
+
+/* Night theme follows the system setting */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: #0b141b;
+    --color-surface-raised: #121e27;
+    --color-surface-sunken: #070d12;
+    --color-line: #566c7a;
+    --color-ink: #e4ecef;
+    --color-ink-muted: #93a5b0;
+    --color-avio: #8db4d6;
+    --color-avio-soft: #1a2a3a;
+    --color-on-avio: #0b141b;
+    --color-lamp: #f2b950;
+    --color-lamp-soft: #3b2c12;
+    --color-abyss: #1b4a6b;
+    --color-signal: #ff8a7a;
+  }
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  body {
+    font-size: 19px;
+    line-height: 30px;
+  }
+
+  h1 {
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 52px;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  h2 {
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 38px;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  a {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-avio);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+
+  a:hover {
+    text-decoration-color: var(--color-lamp);
+  }
+
+  main ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-avio);
+    outline-offset: 3px;
+  }
+}
 
 /* Skip-to-main link — hidden until focused (WCAG 2.4.1) */
 .skip-to-main {
@@ -18,58 +132,108 @@
     width: auto;
     height: auto;
     padding: 0.5rem 1rem;
-    background: rgb(2 6 23);
-    color: #fff;
-    text-decoration: none;
-    border-radius: 0.25rem;
-    font-weight: 600;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
   }
 }
 
-body {
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-  font-size: 1.125rem;
-  line-height: 1.75rem;
-}
-
-h1 {
-  font-weight: 600;
-  font-size: 2.25rem;
-  line-height: 2.5rem;
-  margin-bottom: 1rem;
-  padding-bottom: 1rem;
-  border-bottom-width: 1px;
-}
-
-h2 {
-  font-weight: 600;
-  font-size: 1.875rem;
-  line-height: 2.25rem;
-  margin-bottom: 1rem;
-}
-
-a,
-[data-show] {
-  color: rgb(2 6 23);
-  text-decoration-line: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 2px;
+/* Expandable phrases (home page). Spans are upgraded to buttons by reveal.js. */
+.reveal-toggle {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  margin: 0 -2px;
   cursor: pointer;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-avio);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  border-radius: var(--radius-sm);
 
   &:hover {
-    text-decoration-color: rgb(2 132 199);
+    text-decoration-color: var(--color-lamp);
+  }
+
+  &[aria-expanded="true"] {
+    background: var(--color-avio-soft);
+    text-decoration-style: dotted;
   }
 }
 
-.more {
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition: opacity 0.6s ease, max-height 0.6s ease;
+/* Read-all control */
+.reveal-all {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 12px 0;
+  cursor: pointer;
+  color: var(--color-ink-muted);
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: var(--color-ink);
+  }
 }
 
-.more.visible {
-  opacity: 1;
-  max-height: 1000px;
+/* Media inside the growing sentence: splits it, the sentence continues below */
+.reveal-media {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-block: 28px;
+}
+
+/* Paragraph break inside the growing sentence */
+.reveal-break {
+  display: block;
+  height: 0.8em;
+}
+
+.reveal-caption {
+  font-size: 19px;
+  line-height: 30px;
+  color: var(--color-ink-muted);
+  max-width: 60ch;
+}
+
+/* The base sentence's own punctuation, replaced by the block's when it is open */
+.no-js .reveal-sep,
+.js [data-reveal-block].is-open + .reveal-sep {
+  display: none;
+}
+
+/* Blocks are visible without JS; with JS, only open blocks show */
+.js [data-reveal-block]:not(.is-open) {
+  display: none;
+}
+
+.js [data-reveal-block].is-open {
+  animation: reveal-fade 150ms ease-out;
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal-block].is-open {
+    animation: none;
+  }
+}
+
+/* Leaflet: dive pins follow the theme */
+.leaflet-container {
+  font-family: var(--font-mono);
+}
+
+.dive-pin {
+  stroke: var(--color-surface);
+  fill: var(--color-avio);
 }

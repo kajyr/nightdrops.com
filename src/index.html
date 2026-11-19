@@ -1,36 +1,51 @@
 ---
 page_title: "Carlo Panzi | nightdrops.com"
 layout: "layouts/home.html"
-seo_description: "Carlo Panzi — engineering manager, fullstack developer, and scuba diving instructor trainer based in Italy."
+seo_description: "Carlo Panzi: tech leader, fullstack developer, and scuba diving instructor trainer based in Italy."
 seo_url: "https://nightdrops.com/"
 seo_og_image: "https://nightdrops.com/images/icon-512.png"
 ---
+{%- set s = dive_stats -%}
 
-<h1>Hi! I am Carlo</h1>
+<div class="flex justify-between items-center gap-4 -mt-12 py-6 text-base leading-[26px]">
+  <span class="font-medium text-xl">nightdrops</span>
+  <button type="button" class="reveal-all" data-reveal-all hidden>or read it all at once</button>
+</div>
 
-<p>
-I am an <a href="https://www.linkedin.com/in/carlopanzi" target="_blank" rel="noopener noreferrer" data-show="manager" aria-expanded="false" aria-controls="manager">engineering manager</a>,
-a <a href="https://github.com/kajyr" target="_blank" rel="noopener noreferrer" data-show="developer" aria-expanded="false" aria-controls="developer">fullstack developer</a> and in my free time a <a href="/scuba" data-show="scuba" aria-expanded="false" aria-controls="scuba">scuba diver</a>.
-</p>
+<div class="flex flex-col gap-8 pt-12">
 
-<p id="manager" class="hidden mt-6 more" aria-live="polite">
-Since i was a kid I was always the kind of kid that creates groups of friends, creates a network of connections, plans adventures and makes things happen.
-Since 2011 I am leading tech teams and engineering organizations,
-ranging from a small frontend teams in a major ecommerce, to various cross functional teams building complex SaaS products.<br/>
-See my <a href="https://www.linkedin.com/in/carlopanzi" target="_blank" rel="noopener noreferrer">linkedIn page</a> for more details!
-</p>
+  <h1 class="m-0 p-0 border-0 text-[clamp(30px,5vw,40px)] leading-[1.3] tracking-[-0.01em] font-medium">Hi! I am Carlo.</h1>
 
-<p id="developer" class="hidden mt-6 more" aria-live="polite">
-I started my career toying with linux servers and C++ at uni, and then - driven by curiosity and a sense of adventure -
-I moved to work on web applications, videogames, and everything that interacts with the users and tells the story of a product. I started working in ActionScript 2,
-then 3,  then moved to Javascript and the whole web ecosystem.
-Over the years I had the chance to work with a variety of technologies and stacks, from LAMP to MEAN, from mobile apps to serverless, and my secret weapon is always creating a strong connection with the Product functions in each company, to understand deeply the users needs and deliver the best possible tools.<br/>
-I have a <a href="https://github.com/kajyr" target="_blank" rel="noopener noreferrer">GitHub</a> profile, where I work daily and hosts some little projects I love to share!
-</p>
+  {#- The sentence grows in place: each block sits right after its phrase, with no
+      whitespace between phrase, block and separator. Text blocks are inline; media
+      blocks are block-level and split the sentence, which then carries on below. #}
+  <div class="text-[clamp(22px,3.4vw,28px)] leading-[1.5] break-words">
+    I am a <span data-reveal="manager">tech leader</span><div id="manager" data-reveal-block class="inline">. Since I was a kid I was always the kind of kid that creates groups of friends, creates a network of connections, plans adventures and makes things happen.<span class="reveal-break" aria-hidden="true"></span>Since 2011 I am leading tech teams and engineering organizations, ranging from a small frontend team at <span data-reveal="yoox">YOOX</span><span id="yoox" data-reveal-block> (YOOX Net-A-Porter, 2009 to 2016: I started in Flash, building the online stores of Diesel, Moschino, Valentino, Maison Margiela and Napapijri, then led the frontend of the in-season multibrand platform, thecorner.com included)</span>, a major ecommerce, to the cross functional teams building <span data-reveal="dimensions">Dimensions</span><div id="dimensions" data-reveal-block class="reveal-media">
+        <img src="{{ '/images/dimensions-discover.png' | url }}" width="1698" height="1060" loading="lazy" decoding="async" alt="Dimensions: search results with filters and analytical views" class="block w-full h-auto rounded-md border border-line"/>
+        <div class="reveal-caption">Dimensions links research publications, grants, patents and clinical trials. I joined in 2016, when it was a startup MVP, and wrote a lot of its frontend, design system included. Today I lead 15+ engineers across feature, platform, QA and DevOps.</div>
+      </div>, a complex SaaS product where I am Head of Engineering. See my <a href="https://www.linkedin.com/in/carlopanzi">LinkedIn page</a> for more details!<span class="reveal-break" aria-hidden="true"></span>I am also</div><span class="reveal-sep">,</span> a <span data-reveal="developer">fullstack developer</span><span id="developer" data-reveal-block>. I started my career toying with Linux servers and C++ at uni, and then, driven by curiosity and a sense of adventure, I moved to work on web applications, videogames, and everything that interacts with the users and tells the story of a product.<span class="reveal-break" aria-hidden="true"></span>I started working in ActionScript 2, then 3, then moved to JavaScript and the whole web ecosystem. Over the years I had the chance to work with a variety of technologies and stacks, from LAMP to MEAN, from mobile apps to serverless, and my secret weapon is always creating a strong connection with the Product functions in each company, to understand deeply the users needs and deliver the best possible tools.<span class="reveal-break" aria-hidden="true"></span>I have a <a href="https://github.com/kajyr">GitHub</a> profile, where I work daily and host some little projects I love to share!<span class="reveal-break" aria-hidden="true"></span>And, in my free time, I am</span><span class="reveal-sep"> and, in my free time,</span> a <span data-reveal="scuba">scuba diver</span><div id="scuba" data-reveal-block class="inline">. I started scuba diving at 12, the minimum legal age, and since then it has become one of my biggest passions. I love exploring the underwater world, its colors, its shapes, and the incredible biodiversity that lives there.<span class="reveal-break" aria-hidden="true"></span>I have <span data-reveal="log">logged every dive</span><div id="log" data-reveal-block class="reveal-media">
+        <div class="font-mono text-[15px] leading-6 text-ink-muted">{{ s.totals.dives }} dives · {{ s.totals.hours }} hours underwater · {{ s.totals.sites }} sites in {{ s.totals.countries }} countries<br/>deepest {{ s.deepest.depth }} m at {{ s.deepest.site }}, {{ s.deepest.place }} · longest {{ s.longest.minutes }} min</div>
 
-<p class="hidden mt-6 more" id="scuba" aria-live="polite">
-I started scuba diving at 12 - the minimum legal age - and since then it has become one of my biggest passions. I love exploring the underwater world, its colors, its shapes, and the incredible biodiversity that lives there. In 2019 I got my instructor certificate and in 2023 I became an <span role="button" tabindex="0" data-show="scuba-teaching" aria-expanded="false" aria-controls="scuba-teaching">instructor trainer</span>.
-</p>
-<p class="hidden mt-6 more" id="scuba-teaching" aria-live="polite">
-The joy of teaching fits perfectly with my love for sharing knowledge and helping others grow, both in my professional and personal life. Training instructors and coaching them has a very clear parallel with my role as an engineering manager, where I focus on mentoring and developing team leaders and team members to reach their full potential.
-</p>
+        <div data-dive-map data-lat="42.9" data-lng="11.5" data-start-zoom="5" role="region" aria-label="Map of {{ s.totals.sites }} dive sites" class="relative h-80 rounded-md border border-line bg-surface-sunken overflow-hidden">
+          <div data-map-fallback class="absolute inset-0 flex items-end p-4 font-mono text-[13px] leading-5 text-ink-muted"><span>The map of every site is on the <a href="{{ '/scuba' | url }}">scuba page</a>.</span></div>
+        </div>
+
+        {%- set first = s.perYear | first -%}
+        {%- set last = s.perYear | last %}
+        <div>
+          <div role="img" aria-label="Dives per year from {{ first.year }} to {{ last.year }}, peaking at {{ s.peak.count }} in {{ s.peak.year }}" class="flex items-end gap-[3px] h-16 border-b border-line">
+            {%- for y in s.perYear %}
+            <div title="{{ y.year }}: {{ y.count }} dives" class="flex-1 min-w-0 bg-avio rounded-t-[2px]" style="height: {{ y.height }}%"></div>
+            {%- endfor %}
+          </div>
+          <div class="font-mono text-[13px] leading-5 text-ink-muted flex justify-between pt-1" aria-hidden="true"><span>{{ first.year }}</span><span>{{ last.year }}</span></div>
+        </div>
+
+        <div class="reveal-caption">Most often at {% for p in s.topPlaces %}{% if loop.last and not loop.first %} and {% elif not loop.first %}, {% endif %}{{ p.name }}{% if loop.first %} ({{ p.count }} dives){% else %} ({{ p.count }}){% endif %}{% endfor %}.</div>
+      </div> since the very first one.<span class="reveal-break" aria-hidden="true"></span>In 2019 I got my instructor certificate and in 2023 I became an <span data-reveal="trainer">instructor trainer</span><div id="trainer" data-reveal-block class="inline">. The joy of teaching fits perfectly with my love for sharing knowledge and helping others grow, both in my professional and personal life.<span class="reveal-break" aria-hidden="true"></span>Training instructors and coaching them has a very clear parallel with my role as an engineering manager, where I focus on mentoring and developing team leaders and team members to reach their full potential.<div class="reveal-media font-mono text-[15px] leading-6 text-ink-muted">2019 Istruttore M1 FIPSAS · 2023 Istruttore M2 FIPSAS</div></div><span class="reveal-sep">.</span></div><span class="reveal-sep">.</span>
+  </div>
+
+  <p class="mt-8 text-2xl leading-9">You can also find me on <a href="https://www.linkedin.com/in/carlopanzi">LinkedIn</a>, <a href="https://github.com/kajyr">GitHub</a> and <a href="https://mastodon.uno/@carlop" rel="me">Mastodon</a>.</p>
+</div>
+
+<p class="pt-16 font-mono text-[13px] leading-5 text-ink-muted">nightdrops.com</p>

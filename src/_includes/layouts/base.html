@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
   <head>
     <meta charset="UTF-8"/>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="generator" content="{{ eleventy.generator }}"/>
+    <link rel="preload" href="{{ '/fonts/newsreader-latin-wght-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin/>
     <link rel="stylesheet" href="{{ '/css/styles.css' | url }}"/>
     <title>{{ page_title }}</title>
     {% if seo_description %}
@@ -55,9 +57,9 @@
 />
     {% block header %}{% endblock %}
   </head>
-  <body>
+  <body class="bg-surface text-ink font-serif">
     <a href="#main-content" class="skip-to-main">Skip to main content</a>
-    <main id="main-content" class="w-4/5 max-w-5xl mx-auto text-slate-700">
+    <main id="main-content" class="max-w-[760px] mx-auto px-[clamp(16px,5vw,40px)] pt-12 pb-16">
       {% block content %}
         {{ content | safe }}
       {% endblock %}

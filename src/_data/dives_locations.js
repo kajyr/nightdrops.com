@@ -1,7 +1,4 @@
-const { readFileSync } = require("fs");
-const { importer } = require("dive-log-importer");
-
-const divesExportFile = `./content/dives/all.xml`;
+const { loadLogbook } = require("../_lib/logbook");
 
 const key = loc => `${loc.lat}-${loc.lng}`;
 function uniqueLocation(dives) {
@@ -18,17 +15,12 @@ function uniqueLocation(dives) {
 }
 
 module.exports = async function () {
-  const xml = readFileSync(divesExportFile, "utf-8");
-  const logbook = importer(xml);
-
-  if (logbook) {
-    const divesWithLoc = logbook.dives.filter(d => {
-      const lat = Number(d.location.lat);
-      const lng = Number(d.location.lng);
-      // Filter out invalid coordinates: NaN or (0, 0) aka "Null Island"
-      return !isNaN(lat) && !isNaN(lng) && (lat !== 0 || lng !== 0);
-    });
-    return uniqueLocation(divesWithLoc);
-  }
-  return [];
+  const logbook = await loadLogbook();
+  const divesWithLoc = logbook.dives.filter(d => {
+    const lat = Number(d.location.lat);
+    const lng = Number(d.location.lng);
+    // Filter out invalid coordinates: NaN or (0, 0) aka "Null Island"
+    return !isNaN(lat) && !isNaN(lng) && (lat !== 0 || lng !== 0);
+  });
+  return uniqueLocation(divesWithLoc);
 };
