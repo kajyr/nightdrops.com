@@ -5,10 +5,13 @@
   "scripts": {
     "build": "eleventy && tailwindcss -i ./src/css/styles.css -o ./public/css/styles.css --minify",
     "watch": "eleventy --serve & tailwindcss -i ./src/css/styles.css -o ./public/css/styles.css --watch",
-    "watch:css": "tailwindcss -i ./src/css/styles.css -o ./public/css/styles.css --watch"
+    "watch:css": "tailwindcss -i ./src/css/styles.css -o ./public/css/styles.css --watch",
+    "test": "node --test"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.5",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
     "@tailwindcss/cli": "^4.1.17",
     "autoprefixer": "^10.4.22",
     "babel-plugin-styled-components": "^2.1.4",
