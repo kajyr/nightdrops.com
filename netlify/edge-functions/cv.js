@@ -3,6 +3,10 @@ const PLAUSIBLE_ENDPOINT = "https://plausible.nightdrops.com/api/event";
 
 // A PDF can't run the Plausible script, so the pageview is sent from here.
 async function trackPageview(request, ip) {
+  // Count /cv and /cv/ as the same page, keeping any UTM tags.
+  const url = new URL(request.url);
+  url.pathname = config.path;
+
   try {
     await fetch(PLAUSIBLE_ENDPOINT, {
       method: "POST",
@@ -15,7 +19,7 @@ async function trackPageview(request, ip) {
       body: JSON.stringify({
         name: "pageview",
         domain: "nightdrops.com",
-        url: request.url,
+        url: url.href,
         referrer: request.headers.get("referer"),
       }),
     });
