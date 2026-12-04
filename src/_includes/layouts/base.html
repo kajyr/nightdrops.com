@@ -55,6 +55,13 @@
       href="{{ '/images/icon-144.png' | url }}"
       type="image/png"
 />
+    {# Privacy-friendly analytics by Plausible #}
+    <script async src="https://plausible.nightdrops.com/js/pa-h65_vPqjzSp7qRQgpBfwI.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
+
     {% block header %}{% endblock %}
   </head>
   <body class="bg-surface text-ink font-serif">
