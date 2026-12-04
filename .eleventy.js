@@ -1,8 +1,7 @@
 module.exports = config => {
   // Pass-through copy
   config.addPassthroughCopy({
-    "static/responses": "responses",
-    "static/images": "images",
+    static: "/",
     "src/js": "js",
     "content/images/dimensions-discover.png": "images/dimensions-discover.png",
     "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2":
