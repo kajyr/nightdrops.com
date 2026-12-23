@@ -1,65 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="no-js">
   <head>
-    <meta charset="UTF-8"/>
-    <script>document.documentElement.classList.replace("no-js", "js");</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <meta name="generator" content="{{ eleventy.generator }}"/>
-    <link rel="preload" href="{{ '/fonts/newsreader-latin-wght-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin/>
-    <link rel="stylesheet" href="{{ '/css/styles.css' | url }}"/>
+    <meta charset="UTF-8" />
+    <script>
+      document.documentElement.classList.replace("no-js", "js");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content="{{ eleventy.generator }}" />
+    <link
+      rel="preload"
+      href="{{ '/fonts/newsreader-latin-wght-normal.woff2' | url }}"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="{{ '/css/styles.css' | url }}" />
     <title>{{ page_title }}</title>
     {% if seo_description %}
-      <meta name="description" content="{{ seo_description }}"/>
+      <meta name="description" content="{{ seo_description }}" />
     {% endif %}
 
     {# Open Graph #}
-    <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="nightdrops.com"/>
-    <meta property="og:title" content="{{ page_title }}"/>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="nightdrops.com" />
+    <meta property="og:title" content="{{ page_title }}" />
     {% if seo_description %}
-      <meta property="og:description" content="{{ seo_description }}"/>
+      <meta property="og:description" content="{{ seo_description }}" />
     {% endif %}
     {% if seo_url %}
-      <meta property="og:url" content="{{ seo_url }}"/>
+      <meta property="og:url" content="{{ seo_url }}" />
     {% endif %}
     {% if seo_og_image %}
-      <meta property="og:image" content="{{ seo_og_image }}"/>
+      <meta property="og:image" content="{{ seo_og_image }}" />
     {% endif %}
 
     {# Canonical URL #}
     {% if seo_url %}
-      <link rel="canonical" href="{{ seo_url }}"/>
+      <link rel="canonical" href="{{ seo_url }}" />
     {% endif %}
 
     {# Twitter Card #}
-    <meta name="twitter:card" content="summary"/>
-    <meta name="twitter:site" content="@kajyr"/>
-    <meta name="twitter:title" content="{{ page_title }}"/>
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@kajyr" />
+    <meta name="twitter:title" content="{{ page_title }}" />
     {% if seo_description %}
-      <meta name="twitter:description" content="{{ seo_description }}"/>
+      <meta name="twitter:description" content="{{ seo_description }}" />
     {% endif %}
     {% if seo_og_image %}
-      <meta name="twitter:image" content="{{ seo_og_image }}"/>
+      <meta name="twitter:image" content="{{ seo_og_image }}" />
     {% endif %}
 
     {# Structured Data (JSON-LD) #}
     {% if jsonld_person %}
+      {# prettier-ignore-start #}
       <script type="application/ld+json">
         {{ jsonld_person | dump | safe }}
       </script>
+      {# prettier-ignore-end #}
     {% endif %}
 
-    <link rel="me" href="https://mastodon.uno/@carlop"/>
-    <link
-      rel="icon"
-      href="{{ '/images/icon-144.png' | url }}"
-      type="image/png"
-/>
+    <link rel="me" href="https://mastodon.uno/@carlop" />
+    <link rel="icon" href="{{ '/images/icon-144.png' | url }}" type="image/png" />
     {# Privacy-friendly analytics by Plausible #}
     <script async src="https://plausible.nightdrops.com/js/pa-h65_vPqjzSp7qRQgpBfwI.js"></script>
     <script>
-      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-      plausible.init()
+      ((window.plausible =
+        window.plausible ||
+        function () {
+          (plausible.q = plausible.q || []).push(arguments);
+        }),
+        (plausible.init =
+          plausible.init ||
+          function (i) {
+            plausible.o = i || {};
+          }));
+      plausible.init();
     </script>
 
     {% block header %}{% endblock %}
