@@ -4,6 +4,8 @@ module.exports = config => {
     static: "/",
     "src/js": "js",
     "content/images/dimensions-discover.png": "images/dimensions-discover.png",
+    "content/images/dive-log.png": "images/dive-log.png",
+    "content/images/opendivespots.png": "images/opendivespots.png",
     "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2":
       "fonts/newsreader-latin-wght-normal.woff2",
     "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2":
