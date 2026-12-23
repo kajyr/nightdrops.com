@@ -1,3 +1,14 @@
 {
-  "arrowParens": "avoid"
+  "arrowParens": "avoid",
+  "plugins": ["prettier-plugin-jinja-template"],
+  "overrides": [
+    {
+      "files": ["src/**/*.html", "src/_includes/**/*.njk"],
+      "options": {
+        "parser": "jinja-template",
+        "htmlWhitespaceSensitivity": "strict",
+        "printWidth": 120
+      }
+    }
+  ]
 }

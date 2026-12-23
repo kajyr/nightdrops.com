@@ -6,7 +6,9 @@
     "build": "eleventy && tailwindcss -i ./src/css/styles.css -o ./public/css/styles.css --minify",
     "watch": "eleventy --serve & tailwindcss -i ./src/css/styles.css -o ./public/css/styles.css --watch",
     "watch:css": "tailwindcss -i ./src/css/styles.css -o ./public/css/styles.css --watch",
-    "test": "node --test"
+    "test": "node --test",
+    "format": "prettier --write \"src/**/*.html\" \"src/_includes/**/*.njk\"",
+    "format:check": "prettier --check \"src/**/*.html\" \"src/_includes/**/*.njk\""
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
@@ -17,6 +19,8 @@
     "babel-plugin-styled-components": "^2.4.0",
     "dive-log-importer": "^5.0.1",
     "postcss": "^8.5.34",
+    "prettier": "^3.10.3",
+    "prettier-plugin-jinja-template": "^2.2.0",
     "tailwindcss": "^4.3.5"
   }
 }
